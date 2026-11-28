@@ -2,7 +2,7 @@
 
 `src/netbird/catalog.json` contains request schemas and descriptions derived from
 `shared/management/http/api/openapi.yml` in [netbirdio/netbird](https://github.com/netbirdio/netbird),
-revision `3c00a97878e6af537d28c3bdd4f42cb4286aa883` (v0.82.0).
+revision `22eac80ddcb056b2c4738309240bda2711bafd98` (v0.84.0).
 
 The source schema is in the BSD-3-Clause portion of that repository.
 

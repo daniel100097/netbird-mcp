@@ -5,7 +5,7 @@ A Bun/TypeScript MCP server that acts as a client for the NetBird REST API. Buil
 - **stdio** for MCP hosts that launch a process.
 - **SSE** at `/sse` with messages posted to `/messages`.
 - **Streamable HTTP** at `/mcp`, including SSE responses and SDK v2 protocol support.
-- 211 schema-validated API tools covering NetBird v0.82.0, with environment flags for each feature group.
+- 211 schema-validated API tools covering NetBird v0.84.0, with environment flags for each feature group.
 - Read-only by default, Bun tests, Docker development/runtime images, and GitHub Container Registry publishing.
 
 ## Run with Docker Compose
@@ -198,7 +198,7 @@ bun run dev
 
 The tests exercise configuration, API authentication, path safety, error redaction, timeouts/cancellation, input validation, feature removal, real HTTP/SSE connections, real stdio subprocesses, and shutdown. NetBird responses are supplied by local fixtures; no live NetBird account is needed.
 
-The checked-in [tool catalog](src/netbird/catalog.json) is generated from NetBird's OpenAPI schema at the revision (currently v0.82.0) recorded in [generate-catalog.ts](src/scripts/generate-catalog.ts). Regular builds are offline with respect to NetBird's schema. To update it, review the explicit route allowlist and pinned revision, then run:
+The checked-in [tool catalog](src/netbird/catalog.json) is generated from NetBird's OpenAPI schema at the revision (currently v0.84.0) recorded in [generate-catalog.ts](src/scripts/generate-catalog.ts). Regular builds are offline with respect to NetBird's schema. To update it, review the explicit route allowlist and pinned revision, then run:
 
 ```sh
 bun run generate:catalog

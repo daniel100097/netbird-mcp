@@ -7,8 +7,8 @@ import type { Feature } from "../config.ts";
 import type { Method, ToolDefinition } from "../netbird/types.ts";
 import { schemaValidator } from "../netbird/schema.ts";
 
-// NetBird v0.82.0.
-const revision = "3c00a97878e6af537d28c3bdd4f42cb4286aa883";
+// NetBird v0.84.0.
+const revision = "22eac80ddcb056b2c4738309240bda2711bafd98";
 const source = `https://raw.githubusercontent.com/netbirdio/netbird/${revision}/shared/management/http/api/openapi.yml`;
 type Schema = Record<string, unknown>;
 interface Parameter {

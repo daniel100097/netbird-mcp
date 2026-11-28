@@ -1,5 +1,5 @@
 {
-  "source": "https://raw.githubusercontent.com/netbirdio/netbird/3c00a97878e6af537d28c3bdd4f42cb4286aa883/shared/management/http/api/openapi.yml",
+  "source": "https://raw.githubusercontent.com/netbirdio/netbird/22eac80ddcb056b2c4738309240bda2711bafd98/shared/management/http/api/openapi.yml",
   "tools": [
     {
       "name": "netbird_list_peers",
@@ -396,6 +396,10 @@
                 "items": {
                   "type": "string"
                 }
+              },
+              "session_pub_key": {
+                "description": "Ephemeral base64-encoded X25519 public key used with Noise_IK to bind the VNC session. Required for VNC rules; ignored for SSH and L4.",
+                "type": "string"
               }
             },
             "required": [
@@ -3662,6 +3666,10 @@
                       },
                       "network_traffic_packet_counter_enabled": {
                         "description": "Enables or disables network traffic packet counter. If enabled, network packets and their size will be counted and reported. (This can have an slight impact on performance)",
+                        "type": "boolean"
+                      },
+                      "user_email_mapping_enabled": {
+                        "description": "(Cloud only) Enables resolving user IDs to email addresses in streamed activity and network traffic events.",
                         "type": "boolean"
                       }
                     },
@@ -7189,6 +7197,18 @@
                 "minimum": 1,
                 "maximum": 1440
               },
+              "stale_grace_minutes": {
+                "type": "integer",
+                "description": "Minutes a previously approved device keeps access after a stale check-in. 0 disables it, maximum is 240.",
+                "minimum": 0,
+                "maximum": 240,
+                "default": 0
+              },
+              "stale_grace_new_peers": {
+                "type": "boolean",
+                "description": "Whether newly added peers get the grace period while the EDR has not reported them compliant yet. When false, they are denied until it does.",
+                "default": false
+              },
               "enabled": {
                 "type": "boolean",
                 "description": "Indicates whether the integration is enabled",
@@ -7257,6 +7277,18 @@
                 "description": "How often devices are synced from the integration, in minutes. Minimum value is 1 minute, maximum is 1440 minutes.",
                 "minimum": 1,
                 "maximum": 1440
+              },
+              "stale_grace_minutes": {
+                "type": "integer",
+                "description": "Minutes a previously approved device keeps access after a stale check-in. 0 disables it, maximum is 240.",
+                "minimum": 0,
+                "maximum": 240,
+                "default": 0
+              },
+              "stale_grace_new_peers": {
+                "type": "boolean",
+                "description": "Whether newly added peers get the grace period while the EDR has not reported them compliant yet. When false, they are denied until it does.",
+                "default": false
               },
               "enabled": {
                 "type": "boolean",
@@ -7351,6 +7383,18 @@
                 "description": "How often devices are synced from the integration, in minutes. Minimum value is 1 minute, maximum is 1440 minutes.",
                 "minimum": 1,
                 "maximum": 1440
+              },
+              "stale_grace_minutes": {
+                "type": "integer",
+                "description": "Minutes a previously approved device keeps access after a stale check-in. 0 disables it, maximum is 240.",
+                "minimum": 0,
+                "maximum": 240,
+                "default": 0
+              },
+              "stale_grace_new_peers": {
+                "type": "boolean",
+                "description": "Whether newly added peers get the grace period while the EDR has not reported them compliant yet. When false, they are denied until it does.",
+                "default": false
               },
               "enabled": {
                 "type": "boolean",
@@ -7460,6 +7504,18 @@
                 "description": "How often devices are synced from the integration, in minutes. Minimum value is 1 minute, maximum is 1440 minutes.",
                 "minimum": 1,
                 "maximum": 1440
+              },
+              "stale_grace_minutes": {
+                "type": "integer",
+                "description": "Minutes a previously approved device keeps access after a stale check-in. 0 disables it, maximum is 240.",
+                "minimum": 0,
+                "maximum": 240,
+                "default": 0
+              },
+              "stale_grace_new_peers": {
+                "type": "boolean",
+                "description": "Whether newly added peers get the grace period while the EDR has not reported them compliant yet. When false, they are denied until it does.",
+                "default": false
               },
               "enabled": {
                 "type": "boolean",
@@ -7605,11 +7661,28 @@
                 "minimum": 0,
                 "maximum": 100
               },
+              "last_synced_interval": {
+                "type": "integer",
+                "description": "The devices last seen requirement interval in hours. Minimum value is 24 hours.",
+                "minimum": 24
+              },
               "sync_interval": {
                 "type": "integer",
                 "description": "How often devices are synced from the integration, in minutes. Minimum value is 1 minute, maximum is 1440 minutes.",
                 "minimum": 1,
                 "maximum": 1440
+              },
+              "stale_grace_minutes": {
+                "type": "integer",
+                "description": "Minutes a previously approved device keeps access after a stale check-in. 0 disables it, maximum is 240.",
+                "minimum": 0,
+                "maximum": 240,
+                "default": 0
+              },
+              "stale_grace_new_peers": {
+                "type": "boolean",
+                "description": "Whether newly added peers get the grace period while the EDR has not reported them compliant yet. When false, they are denied until it does.",
+                "default": false
               },
               "enabled": {
                 "type": "boolean",
@@ -7622,7 +7695,8 @@
               "secret",
               "cloud_id",
               "groups",
-              "zta_score_threshold"
+              "zta_score_threshold",
+              "last_synced_interval"
             ]
           }
         },
@@ -7675,11 +7749,28 @@
                 "minimum": 0,
                 "maximum": 100
               },
+              "last_synced_interval": {
+                "type": "integer",
+                "description": "The devices last seen requirement interval in hours. Minimum value is 24 hours.",
+                "minimum": 24
+              },
               "sync_interval": {
                 "type": "integer",
                 "description": "How often devices are synced from the integration, in minutes. Minimum value is 1 minute, maximum is 1440 minutes.",
                 "minimum": 1,
                 "maximum": 1440
+              },
+              "stale_grace_minutes": {
+                "type": "integer",
+                "description": "Minutes a previously approved device keeps access after a stale check-in. 0 disables it, maximum is 240.",
+                "minimum": 0,
+                "maximum": 240,
+                "default": 0
+              },
+              "stale_grace_new_peers": {
+                "type": "boolean",
+                "description": "Whether newly added peers get the grace period while the EDR has not reported them compliant yet. When false, they are denied until it does.",
+                "default": false
               },
               "enabled": {
                 "type": "boolean",
@@ -7692,7 +7783,8 @@
               "secret",
               "cloud_id",
               "groups",
-              "zta_score_threshold"
+              "zta_score_threshold",
+              "last_synced_interval"
             ]
           }
         },
@@ -7782,6 +7874,18 @@
                 "minimum": 1,
                 "maximum": 1440
               },
+              "stale_grace_minutes": {
+                "type": "integer",
+                "description": "Minutes a previously approved device keeps access after a stale check-in. 0 disables it, maximum is 240.",
+                "minimum": 0,
+                "maximum": 240,
+                "default": 0
+              },
+              "stale_grace_new_peers": {
+                "type": "boolean",
+                "description": "Whether newly added peers get the grace period while the EDR has not reported them compliant yet. When false, they are denied until it does.",
+                "default": false
+              },
               "enabled": {
                 "type": "boolean",
                 "description": "Indicates whether the integration is enabled",
@@ -7869,6 +7973,18 @@
                 "description": "How often devices are synced from the integration, in minutes. Minimum value is 1 minute, maximum is 1440 minutes.",
                 "minimum": 1,
                 "maximum": 1440
+              },
+              "stale_grace_minutes": {
+                "type": "integer",
+                "description": "Minutes a previously approved device keeps access after a stale check-in. 0 disables it, maximum is 240.",
+                "minimum": 0,
+                "maximum": 240,
+                "default": 0
+              },
+              "stale_grace_new_peers": {
+                "type": "boolean",
+                "description": "Whether newly added peers get the grace period while the EDR has not reported them compliant yet. When false, they are denied until it does.",
+                "default": false
               },
               "enabled": {
                 "type": "boolean",
@@ -7994,6 +8110,18 @@
                 "minimum": 1,
                 "maximum": 1440
               },
+              "stale_grace_minutes": {
+                "type": "integer",
+                "description": "Minutes a previously approved device keeps access after a stale check-in. 0 disables it, maximum is 240.",
+                "minimum": 0,
+                "maximum": 240,
+                "default": 0
+              },
+              "stale_grace_new_peers": {
+                "type": "boolean",
+                "description": "Whether newly added peers get the grace period while the EDR has not reported them compliant yet. When false, they are denied until it does.",
+                "default": false
+              },
               "enabled": {
                 "type": "boolean",
                 "description": "Indicates whether the integration is enabled",
@@ -8090,6 +8218,18 @@
                 "description": "How often devices are synced from the integration, in minutes. Minimum value is 1 minute, maximum is 1440 minutes.",
                 "minimum": 1,
                 "maximum": 1440
+              },
+              "stale_grace_minutes": {
+                "type": "integer",
+                "description": "Minutes a previously approved device keeps access after a stale check-in. 0 disables it, maximum is 240.",
+                "minimum": 0,
+                "maximum": 240,
+                "default": 0
+              },
+              "stale_grace_new_peers": {
+                "type": "boolean",
+                "description": "Whether newly added peers get the grace period while the EDR has not reported them compliant yet. When false, they are denied until it does.",
+                "default": false
               },
               "enabled": {
                 "type": "boolean",
